@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://crfy1osk1c1gc" path="res://level/props/ground_flowers_1.webp" id="20"]
 [ext_resource type="Texture2D" uid="uid://bvu4vgnc84r84" path="res://level/props/vine_1.webp" id="21"]
 [ext_resource type="Texture2D" uid="uid://bu54lwrkcng25" path="res://level/props/vine_2.webp" id="22"]
+[ext_resource type="Script" uid="uid://dt67mo5w4kqmx" path="res://level/bounce_pad.gd" id="23"]
 
 [sub_resource type="Animation" id="1"]
 resource_name = "move"
@@ -62,6 +63,20 @@ tracks/0/keys = {
 _data = {
 &"move": SubResource("2")
 }
+
+[sub_resource type="Gradient" id="SpringGradient"]
+colors = PackedColorArray(1, 0.78, 0.38, 0.72, 1, 0.78, 0.38, 0)
+
+[sub_resource type="GradientTexture2D" id="SpringGlowTexture"]
+gradient = SubResource("SpringGradient")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="SpringPadShape"]
+size = Vector2(48, 14)
 
 [node name="Level" type="Node2D" unique_id=1158810947]
 process_mode = 1
@@ -1294,6 +1309,7 @@ position = Vector2(60, 0)
 [node name="Platform" parent="Platforms" unique_id=1030708079 instance=ExtResource("3")]
 z_index = 0
 position = Vector2(757, 350)
+position = Vector2(767, 266)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/Platform" unique_id=1352410985]
 callback_mode_process = 0
@@ -1339,7 +1355,7 @@ position = Vector2(119, 433)
 
 [node name="Enemy3" parent="Enemies" unique_id=666858225 instance=ExtResource("2")]
 z_index = 2
-position = Vector2(492, 610)
+position = Vector2(505, 613)
 
 [node name="Enemy4" parent="Enemies" unique_id=422454088 instance=ExtResource("2")]
 z_index = 2
@@ -1352,6 +1368,7 @@ position = Vector2(395, 53)
 [node name="T1" type="Sprite2D" parent="Trees" unique_id=2029441162]
 z_index = 1
 material = ExtResource("18")
+
 position = Vector2(700, 586)
 texture = ExtResource("14")
 
@@ -1359,6 +1376,7 @@ texture = ExtResource("14")
 z_index = 1
 material = ExtResource("18")
 position = Vector2(534, 586)
+
 texture = ExtResource("14")
 
 [node name="T4" type="Sprite2D" parent="Trees" unique_id=1905933024]
@@ -1388,7 +1406,7 @@ texture = ExtResource("14")
 [node name="T2" type="Sprite2D" parent="Trees" unique_id=37455512]
 z_index = 1
 material = ExtResource("18")
-position = Vector2(168, 266)
+position = Vector2(439, 329)
 texture = ExtResource("15")
 
 [node name="T6" type="Sprite2D" parent="Trees" unique_id=570755529]
@@ -1696,7 +1714,7 @@ texture = ExtResource("17")
 
 [node name="R7" type="Sprite2D" parent="Rocks" unique_id=1328064365]
 z_index = -2
-position = Vector2(194, 316)
+position = Vector2(584, 616)
 texture = ExtResource("17")
 
 [node name="R3" type="Sprite2D" parent="Rocks" unique_id=392282662]
@@ -1734,3 +1752,46 @@ z_index = -2
 position = Vector2(72, 639)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("17")
+
+[node name="AmbientTint" type="CanvasModulate" parent="." unique_id=963124409]
+color = Color(1, 0.96, 0.88, 1)
+
+[node name="SeniorDecor" type="Node2D" parent="." unique_id=1880225704]
+
+[node name="FlowerPatchLeft" type="Sprite2D" parent="SeniorDecor" unique_id=614015718]
+position = Vector2(120, 624)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("11")
+
+[node name="FlowerPatchRight" type="Sprite2D" parent="SeniorDecor" unique_id=1092188141]
+position = Vector2(690, 624)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("11")
+
+[node name="SpringPad" type="Area2D" parent="." unique_id=955651338]
+position = Vector2(337, 622)
+collision_layer = 0
+script = ExtResource("23")
+
+[node name="Glow" type="PointLight2D" parent="SpringPad" unique_id=1636041718]
+position = Vector2(0, -13)
+color = Color(1, 0.72, 0.32, 1)
+energy = 0.75
+texture = SubResource("SpringGlowTexture")
+texture_scale = 1.4
+
+[node name="PadTop" type="Polygon2D" parent="SpringPad" unique_id=512489836]
+position = Vector2(0, -5)
+color = Color(0.95, 0.55, 0.18, 1)
+polygon = PackedVector2Array(-25, -5, 25, -5, 20, 5, -20, 5)
+
+[node name="PadBase" type="Polygon2D" parent="SpringPad" unique_id=530644428]
+position = Vector2(0, 3)
+color = Color(0.36, 0.2, 0.12, 1)
+polygon = PackedVector2Array(-20, -3, 20, -3, 16, 5, -16, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpringPad" unique_id=274896290]
+position = Vector2(0, -2)
+shape = SubResource("SpringPadShape")
+
+[connection signal="body_entered" from="SpringPad" to="SpringPad" method="_on_body_entered"]

@@ -16,6 +16,7 @@ position = Vector2(90, 546)
 
 [node name="InterfaceLayer" type="CanvasLayer" parent="." unique_id=2133071149]
 layer = 100
+visible = false
 
 [node name="PauseMenu" parent="InterfaceLayer" unique_id=96260191 instance=ExtResource("4_x6l06")]
 
