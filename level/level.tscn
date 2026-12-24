@@ -1251,6 +1251,9 @@ position = Vector2(200, 610)
 
 [node name="Coin" parent="Coins/CoinsHorizontal2" unique_id=1033526392 instance=ExtResource("4")]
 
+[node name="Coin4" parent="Coins/CoinsHorizontal2" unique_id=741245749 instance=ExtResource("4")]
+position = Vector2(-27, 5)
+
 [node name="Coin2" parent="Coins/CoinsHorizontal2" unique_id=153870593 instance=ExtResource("4")]
 position = Vector2(30, 0)
 
@@ -1305,6 +1308,7 @@ position = Vector2(60, 0)
 
 [node name="Platform" parent="Platforms" unique_id=1030708079 instance=ExtResource("3")]
 z_index = 0
+position = Vector2(757, 350)
 position = Vector2(767, 266)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/Platform" unique_id=1352410985]
@@ -1313,7 +1317,7 @@ libraries/ = SubResource("AnimationLibrary_knmjc")
 autoplay = &"move"
 
 [node name="Platform2" parent="Platforms" unique_id=418353079 instance=ExtResource("3")]
-position = Vector2(202, 655)
+position = Vector2(100, 565)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/Platform2" unique_id=535005644]
 callback_mode_process = 0
@@ -1345,6 +1349,10 @@ polygon = PackedVector2Array(-170.838, 7.9798, -90.8381, -15.201, 95.0401, -20.2
 z_index = 2
 position = Vector2(544, 355)
 
+[node name="Enemy5" parent="Enemies" unique_id=776991442 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(119, 433)
+
 [node name="Enemy3" parent="Enemies" unique_id=666858225 instance=ExtResource("2")]
 z_index = 2
 position = Vector2(505, 613)
@@ -1360,13 +1368,21 @@ position = Vector2(395, 53)
 [node name="T1" type="Sprite2D" parent="Trees" unique_id=2029441162]
 z_index = 1
 material = ExtResource("18")
-position = Vector2(779, 582)
+
+position = Vector2(700, 586)
+texture = ExtResource("14")
+
+[node name="T11" type="Sprite2D" parent="Trees" unique_id=649011175]
+z_index = 1
+material = ExtResource("18")
+position = Vector2(534, 586)
+
 texture = ExtResource("14")
 
 [node name="T4" type="Sprite2D" parent="Trees" unique_id=1905933024]
 z_index = 1
 material = ExtResource("18")
-position = Vector2(282, 11)
+position = Vector2(250, 11)
 texture = ExtResource("14")
 
 [node name="T7" type="Sprite2D" parent="Trees" unique_id=1891388414]
@@ -1414,7 +1430,7 @@ texture = ExtResource("15")
 [node name="T5" type="Sprite2D" parent="Trees" unique_id=1111773042]
 z_index = 1
 material = ExtResource("18")
-position = Vector2(76, 586)
+position = Vector2(121, 580)
 texture = ExtResource("15")
 
 [node name="Bushes" type="Node" parent="." unique_id=2043944923]
@@ -1586,7 +1602,7 @@ texture = ExtResource("16")
 [node name="B26" type="Sprite2D" parent="Bushes" unique_id=1977316554]
 z_index = -2
 material = ExtResource("18")
-position = Vector2(105, 451)
+position = Vector2(85, 451)
 texture = ExtResource("16")
 
 [node name="B2" type="Sprite2D" parent="Bushes" unique_id=668392219]
@@ -1678,12 +1694,12 @@ texture = ExtResource("17")
 
 [node name="R9" type="Sprite2D" parent="Rocks" unique_id=1416702058]
 z_index = -2
-position = Vector2(240, 426)
+position = Vector2(180, 426)
 texture = ExtResource("17")
 
 [node name="R10" type="Sprite2D" parent="Rocks" unique_id=1378827752]
 z_index = -2
-position = Vector2(428, 182)
+position = Vector2(500, 182)
 texture = ExtResource("17")
 
 [node name="R11" type="Sprite2D" parent="Rocks" unique_id=350765092]
